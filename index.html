@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exclusive Rewards & Giveaway Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --fb-blue: #1877f2;
+            --bg-color: #f0f2f5;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: #1c1e21;
+        }
+
+        /* Top Header */
+        .top-nav {
+            background: #fff;
+            padding: 10px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo { font-weight: bold; color: var(--fb-blue); font-size: 24px; display: flex; align-items: center; gap: 5px; }
+        
+        .tg-link {
+            background: #229ED9;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+        }
+
+        /* Ticker */
+        .news-ticker {
+            background: #333;
+            color: #00ff00;
+            padding: 10px 0;
+            overflow: hidden;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .ticker-content {
+            display: inline-block;
+            white-space: nowrap;
+            animation: ticker 30s linear infinite;
+        }
+
+        @keyframes ticker {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        /* Main Container */
+        .main-wrapper {
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+
+        /* Offer Cards */
+        .card {
+            background: var(--white);
+            border-radius: 8px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .card-header { padding: 15px; display: flex; align-items: center; gap: 10px; }
+        .card-header img { width: 40px; height: 40px; border-radius: 50%; }
+        
+        .card-img { width: 100%; height: auto; border-top: 1px solid #eee; border-bottom: 1px solid #eee; }
+
+        .card-body { padding: 15px; text-align: center; }
+        .card-title { font-size: 18px; font-weight: bold; margin-bottom: 15px; color: #444; }
+
+        .btn-claim {
+            background: var(--fb-blue);
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+            display: inline-block;
+            width: 80%;
+            transition: 0.3s;
+        }
+
+        .btn-claim:hover { background: #166fe5; }
+
+        /* Social Proof Comment Box */
+        .comment-section {
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 30px;
+        }
+
+        .comment-item {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #f0f2f5;
+            padding-bottom: 10px;
+        }
+
+        .comment-item img { width: 36px; height: 36px; border-radius: 50%; }
+        .comment-text { background: #f0f2f5; padding: 10px 15px; border-radius: 18px; font-size: 14px; }
+        .comment-text b { display: block; margin-bottom: 3px; }
+        .comment-actions { font-size: 12px; color: #65676b; margin-top: 5px; margin-left: 15px; font-weight: bold; }
+
+        /* Floating Notification (Left Corner) */
+        #live-notify {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: white;
+            padding: 12px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 9999;
+            transform: translateX(-150%);
+            transition: 0.5s ease-in-out;
+            border-left: 4px solid #42b72a;
+            max-width: 250px;
+        }
+
+        #live-notify.show { transform: translateX(0); }
+        .notify-img { width: 40px; height: 40px; border-radius: 50%; }
+        .notify-info b { font-size: 13px; display: block; }
+        .notify-info span { font-size: 12px; color: #555; }
+
+        /* Direct Link Buttons */
+        .direct-access {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin: 30px 0;
+        }
+
+        .btn-all {
+            background: #42b72a;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 8px;
+            font-size: 18px;
+        }
+
+        /* Ad Layout */
+        .ad-space { text-align: center; margin: 20px 0; overflow: hidden; }
+
+        @media (max-width: 600px) {
+            .btn-claim { width: 100%; }
+        }
+    </style>
+
+    <!-- Social Bar & Popunder Scripts -->
+    <script src="https://pl28866743.effectivegatecpm.com/75/84/1e/75841edc73582b3c7a7fa128d0aa586b.js"></script>
+    <script src="https://pl28867155.effectivegatecpm.com/f5/14/ef/f514ef974ccdffafc757eb1cf80ed16a.js"></script>
+</head>
+<body>
+
+    <!-- Header -->
+    <nav class="top-nav">
+        <div class="logo"><i class="fas fa-gift"></i> RewardsUSA</div>
+        <a href="https://t.me/+x6FDZ0s35oU0ZmU1" class="tg-link">
+            <i class="fab fa-telegram"></i> Join Telegram
+        </a>
+    </nav>
+
+    <!-- Ticker -->
+    <div class="news-ticker">
+        <div class="ticker-content">
+            ★★★ ALERT: $1,000 PayPal Giveaway is LIVE for USA Citizens! ★★★ New Winner: Mark S. from Texas just claimed $1,000 Aldi Rewards! ★★★ Only 45 Spots Left for Nike Gear! ★★★ Join our Telegram for Daily Codes!
+        </div>
+    </div>
+
+    <div class="main-wrapper">
+
+        <!-- Banner Ad Top -->
+        <div class="ad-space">
+            <script>
+                atOptions = { 'key' : '24e8c9464e398c6c3d81d2611dfe4003', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+            </script>
+            <script src="https://www.highperformanceformat.com/24e8c9464e398c6c3d81d2611dfe4003/invoke.js"></script>
+        </div>
+
+        <!-- Offer 1: Spin Wheel -->
+        <div class="card">
+            <div class="card-header">
+                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="">
+                <div><b>Admin Post</b><br><small>Sponsored • Global Access</small></div>
+            </div>
+            <div class="card-body">
+                <div class="card-title">Offer available in all countries. Spin the wheel and have fun!</div>
+                <img src="https://img.freepik.com/free-vector/fortune-wheel-isolated-realistic-illustration_1284-64733.jpg" class="card-img" alt="Spin Wheel">
+                <br><br>
+                <a href="https://smrturl.co/a/s94688418ae/16619?s1=re" class="btn-claim">SPIN & WIN NOW</a>
+            </div>
+        </div>
+
+        <!-- Offer 2: PayPal -->
+        <div class="card">
+            <div class="card-header">
+                <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="">
+                <div><b>Verified Rewards</b><br><small>Just Now • USA Only</small></div>
+            </div>
+            <div class="card-body">
+                <div class="card-title">You might be the next to get a $100 PayPal Gift Card!</div>
+                <img src="https://img.freepik.com/premium-photo/paypal-logo-dark-background-illustration_1044431-70.jpg" class="card-img" alt="PayPal">
+                <br><br>
+                <a href="https://smrturl.co/a/s94688418ae/576?s1=gt" class="btn-claim">CLAIM PAYPAL GIFT CARD</a>
+            </div>
+        </div>
+
+        <!-- Banner Ad Middle (300x250) -->
+        <div class="ad-space">
+            <script>
+                atOptions = { 'key' : '28ca2405c244ce1b91181c2d096226a0', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {} };
+            </script>
+            <script src="https://www.highperformanceformat.com/28ca2405c244ce1b91181c2d096226a0/invoke.js"></script>
+        </div>
+
+        <!-- Offer 3: Nike -->
+        <div class="card">
+            <div class="card-header">
+                <img src="https://randomuser.me/api/portraits/men/55.jpg" alt="">
+                <div><b>Promo Hunter</b><br><small>2 mins ago</small></div>
+            </div>
+            <div class="card-body">
+                <div class="card-title">Grab your chance to win $1,000 Nike Gear!</div>
+                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600" class="card-img" alt="Nike">
+                <br><br>
+                <a href="https://smrturl.co/a/s94688418ae/19049?s1=fgd" class="btn-claim">GET NIKE REWARDS</a>
+            </div>
+        </div>
+
+        <!-- Offer 4: Aldi -->
+        <div class="card">
+            <div class="card-header">
+                <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="">
+                <div><b>Retail Deals</b><br><small>5 mins ago</small></div>
+            </div>
+            <div class="card-body">
+                <div class="card-title">Input your information to have a chance to receive $1,000 Aldi Rewards!</div>
+                <img src="https://yt3.googleusercontent.com/ytc/AIdro_n_99lE30hM469w6k43pP8G31Nq8fH_O1I-hV2E=s900-c-k-c0x00ffffff-no-rj" class="card-img" alt="Aldi">
+                <br><br>
+                <a href="https://smrturl.co/a/s94688418ae/17412?s1=fdds" class="btn-claim">CLAIM ALDI PRIZE</a>
+            </div>
+        </div>
+
+        <!-- Native Ad -->
+        <div class="ad-space">
+            <script async="async" data-cfasync="false" src="https://pl28889414.effectivegatecpm.com/65f86e33ca7d53764823c30eae8c7bb2/invoke.js" ></script>
+            <div id="container-65f86e33ca7d53764823c30eae8c7bb2"></div>
+        </div>
+
+        <!-- Direct Links -->
+        <div class="direct-access">
+            <a href="https://www.effectivegatecpm.com/qffirhxr?key=c8894c7791b19362d2b110387867e48e" class="btn-all">ACCESS ALL OFFERS NOW [SERVER 1]</a>
+            <a href="https://www.effectivegatecpm.com/tru603yir?key=79cd343e10bd6fb85a3dae1fcbd77540" class="btn-all" style="background: #ff9800;">ACCESS ALL OFFERS NOW [SERVER 2]</a>
+        </div>
+
+        <!-- Facebook Style Comment Section -->
+        <div class="comment-section">
+            <h4 style="border-bottom: 1px solid #eee; padding-bottom: 10px;">Recent Comments</h4>
+            
+            <div id="dynamic-comments">
+                <!-- Comments will be injected here by JS -->
+            </div>
+        </div>
+
+        <!-- Bottom Banner -->
+        <div class="ad-space">
+            <script>
+              atOptions = { 'key' : 'bd63bc8c41d1976b026df8596691372d', 'format' : 'iframe', 'height' : 50, 'width' : 320, 'params' : {} };
+            </script>
+            <script src="https://www.highperformanceformat.com/bd63bc8c41d1976b026df8596691372d/invoke.js"></script>
+        </div>
+
+    </div>
+
+    <!-- Live Comment Notification (Bottom Left) -->
+    <div id="live-notify">
+        <img src="" id="notify-user-img" class="notify-img" alt="User">
+        <div class="notify-info">
+            <b id="notify-user-name">Loading...</b>
+            <span id="notify-user-msg">Just claimed a reward!</span>
+        </div>
+    </div>
+
+    <footer style="text-align:center; padding: 20px; color: #777; font-size: 12px;">
+        <p>&copy; 2025 USA Reward Portal. All Rights Reserved.</p>
+        <!-- Histats Tracking -->
+        <script type="text/javascript">var _Hasync= _Hasync|| []; _Hasync.push(['Histats.start', '1,4879532,4,0,0,0,00010000']); _Hasync.push(['Histats.fasi', '1']); _Hasync.push(['Histats.track_hits', '']); (function() { var hs = document.createElement('script'); hs.type = 'text/javascript'; hs.async = true; hs.src = ('//s10.histats.com/js15_as.js'); (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(hs); })();</script>
+    </footer>
+
+    <!-- Logic Script -->
+    <script>
+        const socialUsers = [
+            { name: "James Anderson", msg: "I just got the $100 PayPal card! This site is legit.", img: "https://randomuser.me/api/portraits/men/10.jpg" },
+            { name: "Sophia Miller", msg: "Nike gear giveaway is real guys, just received my email voucher.", img: "https://randomuser.me/api/portraits/women/11.jpg" },
+            { name: "Robert Wilson", msg: "Anyone from NY? It worked for me instantly!", img: "https://randomuser.me/api/portraits/men/12.jpg" },
+            { name: "Olivia Brown", msg: "Finally a site that actually pays out. Thanks!", img: "https://randomuser.me/api/portraits/women/13.jpg" },
+            { name: "Michael Taylor", msg: "Aldi $1000 rewards is amazing. Just finished the survey.", img: "https://randomuser.me/api/portraits/men/14.jpg" },
+            { name: "Emma Davis", msg: "Wow! The spin wheel gave me a surprise gift!", img: "https://randomuser.me/api/portraits/women/15.jpg" },
+            { name: "William Moore", msg: "USA only offers are the best. Verified from Chicago.", img: "https://randomuser.me/api/portraits/men/16.jpg" },
+            { name: "Isabella Garcia", msg: "I can't believe it, it actually works. Just got my reward code.", img: "https://randomuser.me/api/portraits/women/17.jpg" }
+        ];
+
+        // Populate Static Comments
+        const commentBox = document.getElementById('dynamic-comments');
+        socialUsers.slice(0, 5).forEach(user => {
+            commentBox.innerHTML += `
+                <div class="comment-item">
+                    <img src="${user.img}" alt="User">
+                    <div>
+                        <div class="comment-text">
+                            <b>${user.name}</b> ${user.msg}
+                        </div>
+                        <div class="comment-actions">Like · Reply · 2m</div>
+                    </div>
+                </div>
+            `;
+        });
+
+        // Live Notifications Logic
+        const notify = document.getElementById('live-notify');
+        const nName = document.getElementById('notify-user-name');
+        const nMsg = document.getElementById('notify-user-msg');
+        const nImg = document.getElementById('notify-user-img');
+
+        let notifyIdx = 0;
+        function showLiveNotify() {
+            const user = socialUsers[Math.floor(Math.random() * socialUsers.length)];
+            nName.innerText = user.name;
+            nMsg.innerText = user.msg.substring(0, 35) + "...";
+            nImg.src = user.img;
+
+            notify.classList.add('show');
+            setTimeout(() => {
+                notify.classList.remove('show');
+            }, 5000);
+        }
+
+        // Show every 10 seconds
+        setInterval(showLiveNotify, 10000);
+        setTimeout(showLiveNotify, 3000); // Start after 3 sec
+    </script>
+
+</body>
+</html>
